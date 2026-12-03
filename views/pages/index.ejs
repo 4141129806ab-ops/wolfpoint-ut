@@ -1,0 +1,153 @@
+<%- include('../partials/head', { tituloPagina: 'Inicio' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-4">
+    <section class="hero-wolf mb-5 shadow-sm">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-8">
+                <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-stars me-1"></i>Comunidad Universitaria UT
+                </span>
+                <h1 class="display-5 fw-bold mb-3">WOLFPOINT UT</h1>
+                <p class="lead mb-2 text-white-50">
+                    <em>"Donde las ideas toman dirección."</em>
+                </p>
+                <p class="mb-4">
+                    Un punto de encuentro digital para estudiantes, docentes y personal de la Universidad Tecnológica. Comparte propuestas, apoya iniciativas y da seguimiento real a las mejoras de nuestra escuela.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/insertarPropuesta" class="btn btn-wolf btn-lg px-4">
+                        <i class="bi bi-plus-circle me-2"></i>Publicar propuesta
+                    </a>
+                    <a href="/listarPropuestas" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-compass me-2"></i>Explorar iniciativas
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center d-none d-lg-block">
+                <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25">
+                    <i class="bi bi-megaphone-fill display-1 text-info"></i>
+                    <p class="mt-3 mb-0 fw-semibold">Tu voz impulsa el cambio en la UT</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3 fs-3">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                    <div>
+                        <div class="fs-2 fw-bold text-dark"><%= stats.totalPropuestas %></div>
+                        <div class="text-muted small">Propuestas registradas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-warning bg-opacity-10 text-warning p-3 fs-3">
+                        <i class="bi bi-gear-wide-connected"></i>
+                    </div>
+                    <div>
+                        <div class="fs-2 fw-bold text-dark"><%= stats.enProceso %></div>
+                        <div class="text-muted small">Aprobadas o en proceso</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-success bg-opacity-10 text-success p-3 fs-3">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <div>
+                        <div class="fs-2 fw-bold text-dark"><%= stats.atendidas %></div>
+                        <div class="text-muted small">Mejoras atendidas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0"><i class="bi bi-fire text-danger me-2"></i>Propuestas con mayor apoyo</h2>
+            <a href="/listarPropuestas?orden=populares" class="btn btn-sm btn-outline-wolf">Ver todas</a>
+        </div>
+
+        <div class="row g-4">
+            <% if (destacadas.length === 0) { %>
+                <div class="col-12">
+                    <div class="alert alert-info">Aún no hay propuestas registradas. ¡Sé el primero en publicar una!</div>
+                </div>
+            <% } %>
+            <% destacadas.forEach(p => { %>
+                <div class="col-md-4">
+                    <div class="card card-propuesta h-100">
+                        <% if (p.imagenUrl) { %>
+                            <img src="<%= p.imagenUrl %>" class="card-img-top propuesta-img" alt="Imagen de <%= p.titulo %>">
+                        <% } %>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi <%= p.categorium ? p.categorium.icono : 'bi-tag' %> me-1"></i>
+                                    <%= p.categorium ? p.categorium.nombre : 'General' %>
+                                </span>
+                                <span class="badge bg-<%= p.estado === 'Atendida' ? 'success' : p.estado === 'En proceso' ? 'primary' : p.estado === 'Aprobada' ? 'info' : p.estado === 'Rechazada' ? 'danger' : 'secondary' %>">
+                                    <%= p.estado %>
+                                </span>
+                            </div>
+                            <h5 class="card-title fw-bold"><%= p.titulo %></h5>
+                            <p class="card-text text-muted small flex-grow-1">
+                                <%= p.descripcion.length > 110 ? p.descripcion.substring(0, 110) + '...' : p.descripcion %>
+                            </p>
+                            <div class="small text-muted mb-3">
+                                <i class="bi bi-geo-alt me-1"></i><%= p.ubicacion %>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <form action="/votarPropuesta/<%= p.idPropuesta %>" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-hand-thumbs-up-fill me-1"></i>Apoyar (<%= p.votos %>)
+                                    </button>
+                                </form>
+                                <a href="/propuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-wolf">Ver detalle</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="h4 fw-bold mb-3"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Áreas de participación</h2>
+        <div class="row g-3">
+            <% categorias.forEach(cat => { %>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="/listarPropuestas?categoria=<%= cat.idCategoria %>" class="text-decoration-none">
+                        <div class="card card-propuesta p-3 h-100">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-3 bg-info bg-opacity-10 text-info p-2 fs-4">
+                                    <i class="bi <%= cat.icono %>"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1"><%= cat.nombre %></h6>
+                                    <p class="text-muted small mb-0"><%= cat.descripcion %></p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>

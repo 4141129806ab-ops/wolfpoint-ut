@@ -1,0 +1,118 @@
+<%- include('../partials/head', { tituloPagina: 'Explorar Propuestas' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Explorar propuestas de la comunidad</h1>
+            <p class="text-muted mb-0">Consulta las iniciativas publicadas, apóyalas con tu voto y revisa su avance.</p>
+        </div>
+        <a href="/insertarPropuesta" class="btn btn-wolf">
+            <i class="bi bi-plus-circle me-1"></i>Nueva Propuesta
+        </a>
+    </div>
+
+    <form action="/listarPropuestas" method="GET" class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Buscar</label>
+                <input type="text" name="buscar" class="form-control" placeholder="Palabra clave o ubicación..." value="<%= filtros.buscar %>">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Categoría</label>
+                <select name="categoria" class="form-select">
+                    <option value="todas" <%= filtros.categoria === 'todas' ? 'selected' : '' %>>Todas las categorías</option>
+                    <% categorias.forEach(cat => { %>
+                        <option value="<%= cat.idCategoria %>" <%= String(filtros.categoria) === String(cat.idCategoria) ? 'selected' : '' %>>
+                            <%= cat.nombre %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Estado</label>
+                <select name="estado" class="form-select">
+                    <option value="todos" <%= filtros.estado === 'todos' ? 'selected' : '' %>>Todos</option>
+                    <% ['Recibida', 'En revisión', 'Aprobada', 'En proceso', 'Atendida', 'Rechazada'].forEach(est => { %>
+                        <option value="<%= est %>" <%= filtros.estado === est ? 'selected' : '' %>><%= est %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Ordenar por</label>
+                <select name="orden" class="form-select">
+                    <option value="recientes" <%= filtros.orden === 'recientes' ? 'selected' : '' %>>Más recientes</option>
+                    <option value="populares" <%= filtros.orden === 'populares' ? 'selected' : '' %>>Más apoyadas</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-wolf w-100">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        <% if (propuestas.length === 0) { %>
+            <div class="col-12">
+                <div class="alert alert-light border text-center py-5">
+                    <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                    No se encontraron propuestas con esos filtros.
+                </div>
+            </div>
+        <% } %>
+
+        <% propuestas.forEach(p => { %>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-propuesta h-100">
+                    <% if (p.imagenUrl) { %>
+                        <img src="<%= p.imagenUrl %>" class="card-img-top propuesta-img" alt="Evidencia">
+                    <% } %>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi <%= p.categorium ? p.categorium.icono : 'bi-tag' %> me-1"></i>
+                                <%= p.categorium ? p.categorium.nombre : 'General' %>
+                            </span>
+                            <span class="badge bg-<%= p.estado === 'Atendida' ? 'success' : p.estado === 'En proceso' ? 'primary' : p.estado === 'Aprobada' ? 'info' : p.estado === 'Rechazada' ? 'danger' : 'secondary' %>">
+                                <%= p.estado %>
+                            </span>
+                        </div>
+
+                        <h5 class="card-title fw-bold"><%= p.titulo %></h5>
+                        <p class="card-text text-muted small flex-grow-1">
+                            <%= p.descripcion.length > 130 ? p.descripcion.substring(0, 130) + '...' : p.descripcion %>
+                        </p>
+
+                        <div class="small text-muted mb-2">
+                            <div><i class="bi bi-geo-alt me-1"></i><%= p.ubicacion %></div>
+                            <div><i class="bi bi-person me-1"></i><%= p.usuario ? p.usuario.nombre : 'Comunidad UT' %> &bull; <%= new Date(p.fechaPublicacion).toLocaleDateString('es-MX') %></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                            <form action="/votarPropuesta/<%= p.idPropuesta %>" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-hand-thumbs-up-fill me-1"></i>Apoyar (<%= p.votos %>)
+                                </button>
+                            </form>
+                            <div class="d-flex gap-1">
+                                <a href="/propuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-wolf">Detalle</a>
+                                <% if (usuarioActual && (usuarioActual.idUsuario === p.idUsuario || usuarioActual.rol === 'admin')) { %>
+                                    <a href="/buscarPropuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-outline-secondary" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="/eliminarPropuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="return confirm('¿Seguro que deseas eliminar esta propuesta?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

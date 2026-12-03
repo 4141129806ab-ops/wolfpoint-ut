@@ -1,0 +1,99 @@
+:root {
+    --ut-navy: #0B2545;
+    --ut-navy-light: #134074;
+    --ut-teal: #00A896;
+    --ut-teal-dark: #028090;
+    --ut-bg: #F4F7FA;
+}
+
+body {
+    background-color: var(--ut-bg);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-wolf {
+    background: linear-gradient(135deg, var(--ut-navy) 0%, var(--ut-navy-light) 100%);
+    box-shadow: 0 2px 12px rgba(11, 37, 69, 0.18);
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--ut-teal);
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.hero-wolf {
+    background: linear-gradient(135deg, var(--ut-navy) 0%, #13315C 60%, var(--ut-teal-dark) 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 3rem 2.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-propuesta {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(11, 37, 69, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-propuesta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(11, 37, 69, 0.12);
+}
+
+.btn-wolf {
+    background-color: var(--ut-teal);
+    border-color: var(--ut-teal);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-wolf:hover {
+    background-color: var(--ut-teal-dark);
+    border-color: var(--ut-teal-dark);
+    color: #fff;
+}
+
+.btn-outline-wolf {
+    border-color: var(--ut-navy);
+    color: var(--ut-navy);
+    font-weight: 600;
+}
+
+.btn-outline-wolf:hover {
+    background-color: var(--ut-navy);
+    color: #fff;
+}
+.footer-wolf {
+    background-color: var(--ut-navy);
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 4rem;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.06);
+}
+
+.propuesta-img {
+    height: 190px;
+    object-fit: cover;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}

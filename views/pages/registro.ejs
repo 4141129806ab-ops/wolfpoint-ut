@@ -1,0 +1,43 @@
+<%- include('../partials/head', { tituloPagina: 'Registro' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h1 class="h4 fw-bold text-center mb-1">Crear cuenta estudiantil</h1>
+                <p class="text-muted small text-center mb-4">Únete a WOLFPOINT UT y participa en la mejora de tu campus.</p>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger small"><%= error %></div>
+                <% } %>
+
+                <form action="/registro" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre completo *</label>
+                        <input type="text" name="nombre" class="form-control" required placeholder="Ej. Alejandro Garcia">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Correo institucional *</label>
+                        <input type="email" name="correo" class="form-control" required placeholder="usuario.iti25@utsjr.edu.mx">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Matrícula</label>
+                        <input type="text" name="matricula" class="form-control" placeholder="Ej. 2025179000">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Contraseña *</label>
+                        <input type="password" name="password" class="form-control" required minlength="4">
+                    </div>
+                    <button type="submit" class="btn btn-wolf w-100 mb-3">Registrarme</button>
+                </form>
+
+                <div class="text-center small">
+                    ¿Ya tienes cuenta? <a href="/login" class="fw-semibold text-decoration-none">Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,74 @@
+<%- include('../partials/head', { tituloPagina: 'Modificar Propuesta' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h1 class="h3 fw-bold mb-1"><i class="bi bi-pencil-square me-2 text-primary"></i>Modificar propuesta</h1>
+                <p class="text-muted mb-4">Actualiza los datos de la propuesta seleccionada.</p>
+
+                <form action="/modificarPropuesta/<%= propuesta.idPropuesta %>" method="POST">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label fw-semibold">Título *</label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" value="<%= propuesta.titulo %>" required maxlength="150">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="idCategoria" class="form-label fw-semibold">Categoría *</label>
+                            <select class="form-select" id="idCategoria" name="idCategoria" required>
+                                <% categorias.forEach(cat => { %>
+                                    <option value="<%= cat.idCategoria %>" <%= cat.idCategoria === propuesta.idCategoria ? 'selected' : '' %>>
+                                        <%= cat.nombre %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ubicacion" class="form-label fw-semibold">Ubicación *</label>
+                            <input type="text" class="form-control" id="ubicacion" name="ubicacion" value="<%= propuesta.ubicacion %>" required maxlength="150">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label fw-semibold">Descripción *</label>
+                        <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required><%= propuesta.descripcion %></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagenUrl" class="form-label fw-semibold">URL de fotografía (opcional)</label>
+                        <input type="url" class="form-control" id="imagenUrl" name="imagenUrl" value="<%= propuesta.imagenUrl || '' %>">
+                    </div>
+
+                    <% if (usuarioActual && usuarioActual.rol === 'admin') { %>
+                        <div class="p-3 bg-light rounded-3 mb-4 border">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-shield-lock me-1"></i>Seguimiento Administrativo</h6>
+                            <div class="mb-3">
+                                <label for="estado" class="form-label fw-semibold">Estado</label>
+                                <select class="form-select" id="estado" name="estado">
+                                    <% ['Recibida', 'En revisión', 'Aprobada', 'En proceso', 'Atendida', 'Rechazada'].forEach(est => { %>
+                                        <option value="<%= est %>" <%= propuesta.estado === est ? 'selected' : '' %>><%= est %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="comentarioAdmin" class="form-label fw-semibold">Respuesta oficial</label>
+                                <textarea class="form-control" id="comentarioAdmin" name="comentarioAdmin" rows="2"><%= propuesta.comentarioAdmin || '' %></textarea>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="<%= usuarioActual && usuarioActual.rol === 'admin' ? '/admin' : '/misPropuestas' %>" class="btn btn-light border">Cancelar</a>
+                        <button type="submit" class="btn btn-wolf px-4">
+                            <i class="bi bi-save me-1"></i>Guardar cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

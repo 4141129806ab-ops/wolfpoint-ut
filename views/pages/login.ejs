@@ -1,0 +1,59 @@
+<%- include('../partials/head', { tituloPagina: 'Iniciar Sesión' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="text-center mb-4">
+                    <span class="brand-badge mb-2" style="width: 48px; height: 48px; font-size: 1.5rem;">
+                        <i class="bi bi-compass-fill"></i>
+                    </span>
+                    <h1 class="h4 fw-bold mb-1">Iniciar sesión en WOLFPOINT UT</h1>
+                    <p class="text-muted small mb-0">Accede para publicar propuestas, comentar y dar seguimiento.</p>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-danger small"><%= error %></div>
+                <% } %>
+
+                <form action="/login" method="POST" id="loginForm">
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold">Correo institucional</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required placeholder="usuario.iti25@utsjr.edu.mx">
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold">Contraseña</label>
+                        <input type="password" class="form-control" id="password" name="password" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="btn btn-wolf w-100 mb-3">Entrar</button>
+                </form>
+
+                <div class="border-top pt-3">
+                    <div class="small text-muted text-center mb-2">Acceso rápido de demostración:</div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary w-50" onclick="llenarDemo('belengm.iti25@utsjr.edu.mx', '123456')">
+                            Demo Estudiante
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary w-50" onclick="llenarDemo('admin.iti00@utsjr.edu.mx', 'admin123')">
+                            Demo Admin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3 small">
+                    ¿No tienes cuenta? <a href="/registro" class="fw-semibold text-decoration-none">Regístrate aquí</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+function llenarDemo(correo, pass) {
+    document.getElementById('correo').value = correo;
+    document.getElementById('password').value = pass;
+}
+</script>
+
+<%- include('../partials/footer') %>

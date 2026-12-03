@@ -1,0 +1,58 @@
+<%- include('../partials/head', { tituloPagina: 'Nueva Propuesta' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="mb-4">
+                    <h1 class="h3 fw-bold mb-1"><i class="bi bi-megaphone me-2 text-info"></i>Registrar nueva propuesta</h1>
+                    <p class="text-muted mb-0">Comparte una idea o reporta una oportunidad de mejora dentro del campus.</p>
+                </div>
+
+                <form action="/guardarPropuesta" method="POST">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label fw-semibold">Título de la propuesta *</label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" required maxlength="150" placeholder="Ej. Instalar conectores eléctricos en biblioteca">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="idCategoria" class="form-label fw-semibold">Categoría *</label>
+                            <select class="form-select" id="idCategoria" name="idCategoria" required>
+                                <option value="" disabled selected>Selecciona una categoría...</option>
+                                <% categorias.forEach(cat => { %>
+                                    <option value="<%= cat.idCategoria %>"><%= cat.nombre %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ubicacion" class="form-label fw-semibold">Ubicación dentro de la universidad *</label>
+                            <input type="text" class="form-control" id="ubicacion" name="ubicacion" required maxlength="150" placeholder="Ej. Edificio A, Salón 104 / Jardín Central">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label fw-semibold">Descripción detallada *</label>
+                        <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required placeholder="Describe la situación actual y qué mejora propones..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="imagenUrl" class="form-label fw-semibold">URL de fotografía o evidencia (opcional)</label>
+                        <input type="url" class="form-control" id="imagenUrl" name="imagenUrl" placeholder="https://ejemplo.com/foto.jpg">
+                        <div class="form-text">Puedes pegar el enlace de una imagen de referencia para ilustrar tu propuesta.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/listarPropuestas" class="btn btn-light border">Cancelar</a>
+                        <button type="submit" class="btn btn-wolf px-4">
+                            <i class="bi bi-send-check me-1"></i>Publicar propuesta
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

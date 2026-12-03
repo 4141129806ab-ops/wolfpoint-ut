@@ -1,0 +1,124 @@
+<%- include('../partials/head', { tituloPagina: 'Panel Administrativo' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="container my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1"><i class="bi bi-shield-lock me-2 text-primary"></i>Panel Administrativo</h1>
+            <p class="text-muted mb-0">Gestiona propuestas, actualiza estados de seguimiento y consulta estadísticas de participación.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/admin/categorias" class="btn btn-outline-wolf btn-sm">
+                <i class="bi bi-tags me-1"></i>Gestionar Categorías
+            </a>
+            <a href="/admin/usuarios" class="btn btn-outline-wolf btn-sm">
+                <i class="bi bi-people me-1"></i>Gestionar Usuarios
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Total de propuestas</div>
+                <div class="fs-2 fw-bold text-dark"><%= stats.total %></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Atendidas</div>
+                <div class="fs-2 fw-bold text-success"><%= stats.atendidas %></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Pendientes / En proceso</div>
+                <div class="fs-2 fw-bold text-warning"><%= stats.pendientes %></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card p-3">
+                <div class="text-muted small">Rechazadas</div>
+                <div class="fs-2 fw-bold text-danger"><%= stats.rechazadas %></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill me-2 text-info"></i>Participación por categoría</h5>
+        <div class="row g-3">
+            <% categoriasStats.forEach(cs => { 
+                const cant = Number(cs.dataValues.cantidad || 0);
+                const pct = stats.total > 0 ? Math.round((cant / stats.total) * 100) : 0;
+            %>
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span><i class="bi <%= cs.categorium ? cs.categorium.icono : 'bi-tag' %> me-1"></i><%= cs.categorium ? cs.categorium.nombre : 'General' %></span>
+                        <strong><%= cant %> (<%= pct %>%)</strong>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: <%= pct %>%"></div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Todas las propuestas registradas</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Propuesta y Autor</th>
+                        <th>Categoría</th>
+                        <th class="text-center">Apoyos</th>
+                        <th>Seguimiento rápido</th>
+                        <th class="text-end">CRUD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% propuestas.forEach(p => { %>
+                        <tr>
+                            <td class="text-muted">#<%= p.idPropuesta %></td>
+                            <td>
+                                <a href="/propuesta/<%= p.idPropuesta %>" class="fw-bold text-decoration-none text-dark"><%= p.titulo %></a>
+                                <div class="small text-muted">
+                                    Por: <%= p.usuario ? p.usuario.nombre : 'N/A' %> &bull; <%= p.ubicacion %>
+                                </div>
+                            </td>
+                            <td class="small"><%= p.categorium ? p.categorium.nombre : 'General' %></td>
+                            <td class="text-center fw-bold text-primary"><%= p.votos %></td>
+                            <td style="min-width: 280px;">
+                                <form action="/admin/actualizarEstado/<%= p.idPropuesta %>" method="POST" class="d-flex flex-column gap-1">
+                                    <div class="input-group input-group-sm">
+                                        <select name="estado" class="form-select">
+                                            <% ['Recibida', 'En revisión', 'Aprobada', 'En proceso', 'Atendida', 'Rechazada'].forEach(est => { %>
+                                                <option value="<%= est %>" <%= p.estado === est ? 'selected' : '' %>><%= est %></option>
+                                            <% }) %>
+                                        </select>
+                                        <button type="submit" class="btn btn-wolf">Actualizar</button>
+                                    </div>
+                                    <input type="text" name="comentarioAdmin" class="form-control form-control-sm" placeholder="Nota de seguimiento..." value="<%= p.comentarioAdmin || '' %>">
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <a href="/buscarPropuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-outline-secondary" title="Editar completo">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="/eliminarPropuesta/<%= p.idPropuesta %>" class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="return confirm('¿Eliminar esta propuesta permanentemente?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
