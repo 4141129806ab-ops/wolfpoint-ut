@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const { Op } = require('sequelize');
 const { Propuesta, Categoria, Usuario, Comentario } = require('../conexion.js');
-a
+
 function verificarSesion(req, res, next) {
     if (!req.session.usuario) {
         return res.redirect('/login');
